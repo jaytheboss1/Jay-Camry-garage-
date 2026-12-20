@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909"><meta name="description" content="Jay Camry — your personal automotive companion.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>Jay Camry | My Garage</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brandmark">JC</div><div><div class="eyebrow">YOUR AUTOMOTIVE COMPANION</div><div class="brandtitle">MY GARAGE</div></div><button class="iconbtn" id="settingsShortcut" aria-label="Settings">⚙</button></header>
+<main id="app">
+  <section class="screen active" id="garageScreen">
+    <div class="hero"><img src="assets/jay-camry-front.jpeg" alt="Grey 2023 Toyota Camry LE, front view"><div class="heroShade"></div><div class="heroText"><div class="script">Jay Camry</div><div class="vehicleline">2023 TOYOTA CAMRY LE</div><div class="goldline"></div></div></div>
+    <div class="stats"><div><span class="statlabel">MILEAGE</span><strong id="mileageDisplay">51,819 mi</strong></div><div><span class="statlabel">FUEL LEVEL</span><strong class="muted">Not entered</strong></div><div><span class="statlabel">HEALTH</span><strong class="goldtext">Owner tracked</strong></div></div>
+    <div class="weather card"><div><span class="eyebrow">LOCAL WEATHER</span><strong id="weatherText">Weather unavailable offline</strong><small id="weatherDetail">Allow location access to see local conditions.</small></div><button class="outline" id="weatherRefresh">Refresh</button></div>
+    <button class="reminder card" data-go="maintenance"><span class="remindericon">◷</span><span><b>Maintenance overview</b><small id="nextServiceText">Add your first service reminder</small></span><span class="chev">›</span></button>
+    <div class="sectionhead"><span>YOUR GARAGE</span><span class="eyebrow">01 VEHICLE</span></div>
+    <div class="vehiclemini card"><div><b>2023 Toyota Camry LE</b><small>2.5L 4-cylinder · Grey</small><small>Current odometer: <span id="miniMileage">51,819 mi</span></small></div><button class="outline" id="editMileage">Update mileage</button></div>
+    <div class="tiles">
+      <button class="tile" data-go="maintenance"><span>⚒</span><b>Maintenance</b><small>Service history & reminders</small></button>
+      <button class="tile" data-go="diagnostics"><span>⌁</span><b>Diagnostics</b><small>Codes & symptoms</small></button>
+      <button class="tile" data-go="specs"><span>▤</span><b>Specifications</b><small>Verified vehicle references</small></button>
+      <button class="tile" data-go="guides"><span>▧</span><b>DIY guides</b><small>Practical owner notes</small></button>
+    </div>
+    <p class="fineprint">Vehicle health is owner-tracked, not a live scan. Live diagnostics require a compatible OBD-II adapter.</p>
+  </section>
+  <section class="screen" id="maintenanceScreen"><div class="pagehead"><span class="eyebrow">JAY CAMRY</span><h1>Maintenance</h1><p>Keep a clear record of work completed and what's coming next.</p></div>
+    <div class="card formcard"><h2>Update odometer</h2><div class="inlineform"><input id="mileageInput" type="number" min="0" step="1" value="51819" aria-label="Current mileage"><button class="goldbtn" id="saveMileage">Save</button></div></div>
+    <div class="card formcard"><h2>Add a service record</h2><label>Service performed<input id="serviceName" placeholder="e.g. Oil and filter change"></label><div class="two"><label>Date<input id="serviceDate" type="date"></label><label>Mileage<input id="serviceMileage" type="number" placeholder="51819"></label></div><label>Cost (optional)<input id="serviceCost" type="number" min="0" step="0.01" placeholder="$0.00"></label><label>Notes (optional)<textarea id="serviceNotes" rows="2" placeholder="Parts, shop, details…"></textarea></label><button class="goldbtn full" id="addService">Save service record</button></div>
+    <div class="card formcard"><h2>Reminders</h2><label>Reminder title<input id="reminderName" placeholder="e.g. Tire rotation"></label><div class="two"><label>Due at mileage<input id="reminderMileage" type="number" placeholder="e.g. 55000"></label><label>Due date (optional)<input id="reminderDate" type="date"></label></div><button class="goldbtn full" id="addReminder">Add reminder</button></div>
+    <div class="sectionhead"><span>UPCOMING & DUE</span></div><div id="reminderList" class="stack"></div><div class="sectionhead"><span>SERVICE HISTORY</span></div><div id="serviceList" class="stack"></div>
+  </section>
+  <section class="screen" id="diagnosticsScreen"><div class="pagehead"><span class="eyebrow">JAY CAMRY</span><h1>Diagnostics</h1><p>Look up an OBD-II trouble code. This app does not read the vehicle computer directly.</p></div>
+    <div class="card formcard"><h2>Code lookup</h2><div class="inlineform"><input id="codeInput" placeholder="Example: P0420" maxlength="5" autocapitalize="characters"><button class="goldbtn" id="lookupCode">Look up</button></div><div id="codeResult" class="result muted">Enter a five-character diagnostic code.</div></div>
+    <div class="sectionhead"><span>COMMON CODE REFERENCES</span></div><div id="commonCodes" class="stack"></div>
+    <div class="notice">A trouble code is a starting point, not a diagnosis. Confirm symptoms and test the relevant system before replacing parts. A flashing check-engine light or severe drivability issue needs prompt attention.</div>
+  </section>
+  <section class="screen" id="specsScreen"><div class="pagehead"><span class="eyebrow">2023 · TOYOTA CAMRY LE · 2.5L</span><h1>Specifications</h1><p>Vehicle references with source and verification status shown.</p></div>
+    <div class="card specblock"><div class="specrow"><span>Engine</span><b>2.5L inline 4-cylinder</b></div><div class="specrow"><span>Vehicle mileage</span><b id="specMileage">51,819 mi</b></div><div class="specrow"><span>Factory tire reference</span><b>205/65R16 95H*</b></div><div class="specrow"><span>Normal cold pressure*</span><b>35 PSI front / rear</b></div><div class="specrow"><span>Compact spare pressure*</span><b>60 PSI</b></div><div class="specrow"><span>Wheel nut torque*</span><b>76 ft-lb (103 N·m)</b></div><p class="fineprint">*Toyota owner's manual lists multiple wheel/tire configurations. Confirm your driver's-door tire placard and actual tire sidewall before inflating, servicing, or buying tires. These figures are not a substitute for the vehicle placard.</p></div>
+    <div class="card specblock"><h2>Engine oil · verified reference</h2><div class="specrow"><span>Recommended viscosity</span><b>SAE 0W-16</b></div><div class="specrow"><span>Oil grade</span><b>ILSAC GF-6B</b></div><div class="specrow"><span>Drain & refill with filter</span><b>4.8 qt (4.5 L)</b></div><div class="specrow"><span>Drain & refill without filter</span><b>4.4 qt (4.2 L)</b></div><p class="fineprint">Capacity is a reference amount. Refill carefully and verify the dipstick level after the engine is off for more than five minutes. If 0W-16 is unavailable, the manual allows 0W-20 temporarily; return to 0W-16 at the next oil change.</p><span class="statuspill">Owner's manual reference</span></div>
+    <div class="card specblock"><h2>Other fluids & capacities</h2><p class="muted">Coolant, transmission, brake and other fluid specifications are not yet populated. They will be added only after confirming the exact drivetrain/configuration.</p><span class="statuspill">Research pending</span></div>
+    <div class="card specblock"><h2>Wipers & filters</h2><p class="muted">Exact blade lengths and filter part references are not yet verified for this VIN/configuration.</p><span class="statuspill">Research pending</span></div>
+    <div class="sourcebox"><b>Source references</b><br><a href="https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2023-camry.pdf" target="_blank" rel="noopener">2023 Toyota Camry Owner's Manual — Specifications (PDF)</a><br><a href="https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-23Camry/pdf/T-MMS-23Camry.pdf" target="_blank" rel="noopener">2023 Toyota Camry Warranty & Maintenance Guide (PDF)</a><br><small>Owner's Manual sections 8-1 (tires and engine oil). Verify tire configuration using the driver-door placard.</small></div>
+  </section>
+  <section class="screen" id="guidesScreen"><div class="pagehead"><span class="eyebrow">OWNER'S TOOLKIT</span><h1>DIY guides</h1><p>Simple, safety-first reference notes. Vehicle-specific procedures are being verified.</p></div>
+    <div class="stack"><article class="card guide"><b>Before working on the vehicle</b><p>Park on level ground, set the parking brake, let hot components cool, and use properly rated jack stands—never rely on a jack alone. Follow the owner's manual and tool instructions.</p></article><article class="card guide"><b>Checking tire pressure</b><p>Check when tires are cold. Use the driver's-door placard as the final pressure reference. Check all four tires and the spare as directed by the manual.</p></article><article class="card guide"><b>Reading a check-engine code</b><p>Record the exact code and symptoms before clearing anything. A basic OBD-II reader can retrieve codes; it does not automatically identify the failed part.</p></article></div>
+  </section>
+  <section class="screen" id="settingsScreen"><div class="pagehead"><span class="eyebrow">APP PREFERENCES</span><h1>Settings</h1><p>Your garage data is stored on this device. Export a backup regularly.</p></div>
+    <div class="card formcard"><h2>Backup & restore</h2><p class="muted">Export your mileage, reminders, and service history as a JSON backup.</p><button class="goldbtn full" id="exportData">Export backup</button><label class="filelabel">Restore backup<input id="importFile" type="file" accept="application/json,.json"></label></div>
+    <div class="card formcard"><h2>App information</h2><div class="specrow"><span>Version</span><b>1.0.0</b></div><div class="specrow"><span>Storage</span><b>On this device</b></div><div class="specrow"><span>Offline support</span><b id="offlineStatus">Checking…</b></div><div class="specrow"><span>Weather</span><b>Optional location access</b></div><p class="fineprint">Weather uses the free Open-Meteo service when online. No account or API key is required. Weather is not available offline.</p></div>
+    <div class="notice">To install: open this site in Safari on your iPhone → Share → Add to Home Screen → Add. The app opens in its own standalone window.</div>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Main navigation"><button class="tab active" data-tab="garage"><span>⌂</span>Garage</button><button class="tab" data-tab="maintenance"><span>⚒</span>Service</button><button class="tab" data-tab="diagnostics"><span>⌁</span>Diagnostics</button><button class="tab" data-tab="settings"><span>☷</span>Settings</button></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
